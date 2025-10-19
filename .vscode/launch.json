@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "FanNet: SHREC11 Sınıflandırma",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/experiments/classification_shrec11/classification_shrec11.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--dataset_type=simplified",
+                "--input_features=hks",
+                "--spoke_length=0.0,0.1,0.2"
+            ],
+            "cwd": "${workspaceFolder}/experiments/classification_shrec11"
+        }
+    ]
+}

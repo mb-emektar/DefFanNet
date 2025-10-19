@@ -80,3 +80,161 @@ There will be variance in the final accuracy, because the networks generally pre
 
 ## Correspondence Task
 Will be available soon!
+
+---
+
+## Updates for DefFanNet
+
+To successfully run the experiments on a Windows machine using WSL, several critical steps were required, including the installation of missing system-level libraries, numerous missing Python dependencies.
+
+
+### Initial Environment Setup (WSL & CUDA)
+
+Before setting up the project, you must prepare your WSL environment for GPU-accelerated computing.
+
+- **Install WSL** (Windows Subsystem for Linux): Open PowerShell as an Administrator and run wsl --install to install WSL and the default Ubuntu distribution.
+
+- **Install NVIDIA Drivers on Windows**: Ensure the latest NVIDIA drivers are installed on your host Windows machine to enable GPU access from within WSL.
+
+- **Install CUDA Toolkit inside WSL**: Install the CUDA 11.7 toolkit inside your Ubuntu environment to allow PyTorch to utilize the GPU.
+
+### Conda Environment and Python Dependency Installation
+
+The following steps will create the Conda environment and install all required dependencies. 
+
+#### Create the Base Conda Environment
+
+Navigate to the project's root directory and create the Conda environment from the provided file.
+
+```
+conda env create -f environment.yml -n fannet
+conda activate fannet
+```
+####  Install Missing Python Packages
+The following packages were required by the code and must be installed manually in WSL configuration.
+
+**1. Scikit-learn**:
+
+Install via Conda.
+
+Bash
+```
+conda install scikit-learn 
+```
+
+**2. Potpourri3d**:
+
+The Conda installation failed due to a dependency conflict (LibMambaUnsatisfiableError). The issue can be resolved by using pip instead.
+
+Bash
+```
+pip install potpourri3d
+```
+**3. OpenMesh**:
+
+Install via the conda-forge channel.
+
+Bash
+```
+conda install -c conda-forge openmesh
+```
+
+####  Compile and Install robust-laplacian from Source
+
+This library must be compiled manually.
+
+**1. Install System-Level Build Tools**:
+
+Bash
+```
+sudo apt-get update
+sudo apt-get install build-essential cmake libsuitesparse-dev libblas-dev liblapack-dev
+```
+**2. Upgrade CMake**: The version of CMake on the system is too old. Install a newer version into the Conda environment using pip.
+
+Bash
+```
+pip install --upgrade cmake
+```
+**3. Clone the Repository and its Submodules**:
+
+Bash
+```
+git clone https://github.com/nmwsharp/robust-laplacians-py.git
+cd robust-laplacians-py
+git submodule update --init --recursive
+```
+**4. Compile and Install**: The build script is incompatible with the new CMake version. Use the --config-settings flag to pass a compatibility flag.
+
+Bash
+```
+pip install . --config-settings=cmake.args="-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+```
+
+####  Resolving Runtime Errors
+
+After installation, a critical runtime error related to NumPy versioning must be fixed.
+
+
+Downgrade NumPy to a compatible version.
+
+Bash
+```
+pip install "numpy<2"
+```
+
+###  Data Setup
+
+1. Download the simplified models (shrec_16.tar.gz) from the link in the original README. Place the archive in the root of the FanNet project directory.
+
+2. Create the target directory and extract the archive into it.
+
+```
+# Navigate to the project's root directory
+cd /path/to/FanNet/
+
+# Create the directory structure the script expects
+mkdir -p experiments/classification_shrec11/data/simplified/raw/
+
+# Extract the data into the correct location
+tar -xf shrec_16.tar.gz -C experiments/classification_shrec11/data/simplified/raw/
+```
+
+###  Running the Experiment
+
+
+#### 1. from the Terminal
+
+```
+# Activate the environment
+conda activate fannet
+
+# Navigate to the experiment directory
+cd experiments/classification_shrec11
+
+# Run the training script
+python classification_shrec11.py --dataset_type=simplified --input_features=hks --spoke_length=0.0,0.1,0.2
+```
+
+
+#### 2. VS Code Integration
+
+**1. Install the Python Extension in WSL**
+
+Open the Extensions view and ensure the official Microsoft Python extension is installed for your WSL: Ubuntu environment.
+
+**2. Select the Interpreter**
+
+Open the Command Palette (Ctrl+Shift+P) and use Python: Select Interpreter to choose the fannet Conda environment.
+
+**3. Create a Launch Configuration**
+
+Go to the "Run and Debug" view.
+
+Click "create a launch.json file" and select "Python File".
+
+Replace the generated launch.json file with the one in repo.
+
+**4. Run**
+
+You can now start the experiment by pressing F5 or clicking the green "play" button in the "Run and Debug" panel.

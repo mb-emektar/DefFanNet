@@ -97,6 +97,7 @@ dependencies:
   - numpy-base=1.24.3=py310h8e6c178_0
   - openh264=2.1.1=h4ff587b_0
   - openssl=1.1.1s=h7f8727e_0
+  - pip
   - pycparser=2.21=pyhd3eb1b0_0
   - pyopenssl=22.0.0=pyhd3eb1b0_0
   - python=3.10.9=h7a1cb2a_0
@@ -106,6 +107,7 @@ dependencies:
   - pytorch-mutex=1.0=cuda
   - pytorch-scatter=2.1.0=py310_torch_1.13.0_cu116
   - pytorch-sparse=0.6.15=py310_torch_1.13.0_cu116
+  - pytorch3d=0.7.2
   - readline=8.2=h5eee18b_0
   - six=1.16.0=pyhd3eb1b0_1
   - sqlite=3.40.1=h5082296_0
@@ -207,7 +209,6 @@ dependencies:
     - pyrsistent==0.19.3
     - pysocks==1.7.1
     - python-dateutil==2.8.2
-    - pytorch3d==0.7.2
     - pytz==2022.7.1
     - pyyaml==6.0
     - pyzmq==25.0.0
@@ -232,7 +233,6 @@ dependencies:
     - torch-geometric==2.1.0.post1
     - torch-scatter==2.1.0
     - torch-sparse==0.6.15
-    - torch-spline-conv==1.2.2+pt113cu116
     - torchaudio==0.13.1
     - torchvision==0.14.1
     - tornado==6.2
